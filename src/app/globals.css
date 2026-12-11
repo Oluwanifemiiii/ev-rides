@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Palette and type carried over from the approved ChatGPT preview. */
+@theme {
+  --color-ink: #082341;
+  --color-ink-2: #0a3761;
+  --color-brand: #00679e;
+  --color-brand-dark: #00527e;
+  --color-sky: #18c6eb;
+  --color-sky-soft: #e6f7fc;
+  --color-cream: #f3f7fc;
+  --color-line: #dbe5ef;
+  --color-muted: #5c7188;
+  --color-panel: #eef4fa;
+  --color-warn: #8a5a00;
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-hero: 25px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility eyebrow {
+  @apply text-[11px] font-semibold tracking-[0.18em] uppercase;
+}
+
+@utility field {
+  @apply h-12 w-full rounded-[9px] border border-line bg-white px-3 text-[15px] font-semibold text-ink;
+  @apply focus:border-brand focus:ring-2 focus:ring-sky/40 focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1.5 block text-[13px] font-semibold text-ink;
+}
+
+@utility btn {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-6 text-[15px] font-semibold transition-colors;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-sky {
+  @apply btn bg-sky text-ink hover:bg-sky/85;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-white;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full bg-sky-soft px-3 py-1 text-xs font-semibold text-brand;
+}
+
+@layer components {
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='m4 5 3 3 3-3' fill='none' stroke='%23082341' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
 }
