@@ -41,14 +41,14 @@ export default async function HomePage() {
 
             <div className="relative pb-10 sm:pb-14">
               <div className="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
-                <VehicleImage kind="minibus" className="aspect-[16/11]" />
+                <VehicleImage kind="minibus" preload sizes="(min-width: 1024px) 520px, 100vw" className="aspect-[16/11]" position="center 65%" />
                 <div className="absolute bottom-10 left-0 rounded-bl-2xl bg-gradient-to-t from-ink/80 to-transparent px-5 pt-10 pb-4 sm:bottom-14">
                   <p className="eyebrow text-white">UP Minibus</p>
                   <p className="text-xs text-white/80">Electric passenger travel</p>
                 </div>
               </div>
               <div className="absolute right-0 bottom-0 w-44 overflow-hidden rounded-2xl border border-white/20 bg-white text-ink shadow-xl sm:-right-4 sm:w-52">
-                <VehicleImage kind="van" className="aspect-[16/10]" />
+                <VehicleImage kind="van" sizes="208px" className="aspect-[16/10]" position="center 72%" />
                 <div className="px-3.5 py-3">
                   <p className="eyebrow">UP Van</p>
                   <p className="text-xs text-muted">Electric logistics</p>
@@ -76,23 +76,30 @@ export default async function HomePage() {
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
             Passenger journeys and commercial logistics, with EV Mass Transit.
           </p>
+          <p className="mt-4 text-xs text-muted">* Manufacturer figure for DC charging from 30–80%; varies with conditions.</p>
         </div>
-        <article className="card overflow-hidden">
-          <VehicleImage kind="minibus" className="aspect-[16/10]" />
+        <Link href="/fleet#minibus" className="card group block overflow-hidden transition hover:border-brand">
+          <VehicleImage kind="minibus-outdoor" sizes="(min-width: 1024px) 360px, 100vw" className="aspect-[16/10]" />
           <div className="p-5">
             <h3 className="text-lg">UP Minibus</h3>
             <p className="mt-1.5 text-sm text-muted">Our passenger vehicle for the Lagos–Ogbomoso–Ilorin service.</p>
-            <span className="chip mt-4">Passenger service</span>
+            <p className="mt-3 text-sm">
+              <strong>7–14 seats</strong> · rear A/C · <strong>22-min</strong> fast charge*
+            </p>
+            <span className="mt-4 inline-block text-sm font-semibold text-brand group-hover:underline">See the minibus →</span>
           </div>
-        </article>
-        <article className="card overflow-hidden">
-          <VehicleImage kind="van" className="aspect-[16/10]" />
+        </Link>
+        <Link href="/fleet#van" className="card group block overflow-hidden transition hover:border-brand">
+          <VehicleImage kind="van" sizes="(min-width: 1024px) 360px, 100vw" className="aspect-[16/10]" position="center 72%" />
           <div className="p-5">
-            <h3 className="text-lg">UP Van</h3>
-            <p className="mt-1.5 text-sm text-muted">Electric cargo transport for business and logistics.</p>
-            <span className="chip mt-4">Cargo vehicle · not a passenger bus</span>
+            <h3 className="text-lg">UP VAN</h3>
+            <p className="mt-1.5 text-sm text-muted">Electric cargo transport for business and logistics. Not a passenger vehicle.</p>
+            <p className="mt-3 text-sm">
+              Up to <strong>340 km</strong> range · <strong>1,550 kg</strong> payload
+            </p>
+            <span className="mt-4 inline-block text-sm font-semibold text-brand group-hover:underline">See the van →</span>
           </div>
-        </article>
+        </Link>
       </section>
 
       {/* Experience */}

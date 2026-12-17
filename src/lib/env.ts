@@ -23,6 +23,12 @@ export function env() {
   return cached;
 }
 
+/** True while payments run on Paystack test keys (or the local mock). */
+export function isDemoMode() {
+  const key = env().PAYSTACK_SECRET_KEY;
+  return !key || key.startsWith("sk_test_");
+}
+
 export function requireEnv<K extends keyof z.infer<typeof schema>>(key: K): NonNullable<z.infer<typeof schema>[K]> {
   const value = env()[key];
   if (!value) throw new Error(`${key} is not set. Add it to .env.local (see .env.example).`);

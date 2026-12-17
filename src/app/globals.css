@@ -90,3 +90,20 @@
     background-position: right 12px center;
   }
 }
+
+/* Printing: A4 with even margins; keep the logo colours. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

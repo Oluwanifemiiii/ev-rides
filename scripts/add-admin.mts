@@ -5,7 +5,7 @@
  *   npm run admin:add -- staff@example.com "Desk Staff"          # role defaults to staff
  */
 import { config } from "dotenv";
-config({ path: ".env.local" });
+config({ path: process.env.ENV_FILE ?? ".env.local" });
 
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";

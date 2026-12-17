@@ -75,7 +75,7 @@ function TripCard({ trip, search }: { trip: TripOption; search: SearchInput }) {
 
   return (
     <article className="card grid gap-5 p-4 sm:grid-cols-[150px_1fr_auto] sm:items-center sm:p-5">
-      <VehicleImage kind="minibus" className="hidden aspect-[4/3] rounded-xl sm:flex" />
+      <VehicleImage kind="minibus" sizes="160px" className="hidden aspect-[4/3] rounded-xl sm:block" />
 
       <div>
         <span className="chip">Electric minibus · {trip.totalSeats} seats</span>

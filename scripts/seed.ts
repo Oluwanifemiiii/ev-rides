@@ -9,7 +9,7 @@
  *   SEED_ADMIN_EMAIL=you@example.com npm run db:seed   # also creates an owner admin
  */
 import { config } from "dotenv";
-config({ path: ".env.local" });
+config({ path: process.env.ENV_FILE ?? ".env.local" });
 
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";

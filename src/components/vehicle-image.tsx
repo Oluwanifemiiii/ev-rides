@@ -1,36 +1,48 @@
+import Image, { type StaticImageData } from "next/image";
+import minibusHotel from "@/assets/vehicles/up-minibus-hotel.jpg";
+import minibusOutdoor from "@/assets/vehicles/up-minibus-outdoor.jpg";
+import van from "@/assets/vehicles/up-van.jpg";
+
+/** Photos from the operator's UP Minibus and UP VAN product sheets. */
+const photos = {
+  minibus: { src: minibusHotel, alt: "Grey UP electric minibus parked outside a hotel entrance" },
+  "minibus-outdoor": { src: minibusOutdoor, alt: "UP electric minibus parked at a roadside stop" },
+  van: { src: van, alt: "Mint-green UP electric van on a city road" },
+} satisfies Record<string, { src: StaticImageData; alt: string }>;
+
+export type VehiclePhoto = keyof typeof photos;
+
 /**
- * Placeholder vehicle illustrations. When the operator's UP brochure photos
- * are supplied, put them in public/brand/ and replace this component with
- * next/image pointing at /brand/up-minibus.png and /brand/up-van.png.
+ * A cover-cropped vehicle photo. Give it a size or aspect ratio via className.
+ * `sizes` should describe how wide it renders so the right file is served.
  */
-export function VehicleImage({ kind, className = "" }: { kind: "minibus" | "van"; className?: string }) {
-  const label = kind === "minibus" ? "UP electric minibus" : "UP electric van";
+export function VehicleImage({
+  kind,
+  className = "",
+  sizes = "(min-width: 1024px) 33vw, 100vw",
+  preload,
+  position = "center",
+}: {
+  kind: VehiclePhoto;
+  className?: string;
+  sizes?: string;
+  preload?: boolean;
+  position?: string;
+}) {
+  const photo = photos[kind];
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className={`relative flex items-end justify-center overflow-hidden bg-gradient-to-b from-[#dfeaf4] to-[#c4d6e6] ${className}`}
-    >
-      <svg viewBox="0 0 240 120" className="w-4/5 max-w-[320px] translate-y-[6%]" aria-hidden>
-        {kind === "minibus" ? (
-          <>
-            <path d="M18 88V44c0-10 8-18 18-18h132c12 0 22 6 28 16l20 30c3 4 4 9 4 14v2H18Z" fill="#9aa9b5" />
-            <path d="M30 40h40v22H30zM78 40h40v22H78zM126 40h36v22h-36z" fill="#2c3e50" opacity=".85" />
-            <path d="M170 40h8c6 0 11 3 14 8l10 14h-32z" fill="#2c3e50" opacity=".85" />
-            <path d="M18 74h202" stroke="#18c6eb" strokeWidth="3" />
-          </>
-        ) : (
-          <>
-            <path d="M18 88V40c0-8 6-14 14-14h120c10 0 18 5 24 13l24 32c3 4 4 8 4 13v4H18Z" fill="#a7c2b8" />
-            <path d="M158 36h10c6 0 10 3 13 7l12 17h-35z" fill="#2c3e50" opacity=".85" />
-            <path d="M18 74h186" stroke="#18c6eb" strokeWidth="3" />
-          </>
-        )}
-        <circle cx="62" cy="90" r="15" fill="#1d2b36" />
-        <circle cx="62" cy="90" r="6" fill="#c9d3db" />
-        <circle cx={kind === "minibus" ? 182 : 168} cy="90" r="15" fill="#1d2b36" />
-        <circle cx={kind === "minibus" ? 182 : 168} cy="90" r="6" fill="#c9d3db" />
-      </svg>
+    <div className={`relative overflow-hidden bg-line ${className}`}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes={sizes}
+        placeholder="blur"
+        preload={preload}
+        fetchPriority={preload ? "high" : undefined}
+        className="object-cover"
+        style={{ objectPosition: position }}
+      />
     </div>
   );
 }

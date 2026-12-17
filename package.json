@@ -12,7 +12,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit",
-    "admin:add": "tsx scripts/add-admin.mts"
+    "admin:add": "tsx scripts/add-admin.mts",
+    "trips:extend": "tsx scripts/extend-trips.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

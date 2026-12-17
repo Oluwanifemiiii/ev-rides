@@ -4,13 +4,14 @@ import { Logo } from "./logo";
 const nav = [
   { href: "/#book", label: "Book a seat" },
   { href: "/group", label: "Groups" },
+  { href: "/fleet", label: "The fleet" },
   { href: "/#experience", label: "The experience" },
   { href: "/help", label: "Help" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+    <header className="print:hidden sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-semibold md:flex">

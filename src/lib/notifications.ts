@@ -1,7 +1,7 @@
 import "server-only";
 import { type ConfirmOutcome, getBookingForTicket, ticketPath, type TicketBooking } from "./bookings";
 import { emailEnabled, sendEmail } from "./email";
-import { env } from "./env";
+import { env, isDemoMode } from "./env";
 import { formatDate, formatTime } from "./format";
 import { formatKobo } from "./money";
 
@@ -21,6 +21,7 @@ function ticketEmail(b: TicketBooking, url: string) {
   <div style="margin-top:4px;color:#cfe0ef">${esc(when)}</div>
 </td></tr>
 <tr><td style="padding:24px">
+  ${isDemoMode() ? `<div style="margin-bottom:16px;padding:10px 12px;border-radius:8px;background:#fde68a;font-size:13px"><strong>Demo booking:</strong> paid in Paystack test mode. No money was charged and this ticket is not valid for travel.</div>` : ""}
   <div style="font-size:12px;color:#5c7188">Booking reference</div>
   <div style="font-size:26px;font-weight:700;letter-spacing:1px">${esc(b.reference)}</div>
   <table role="presentation" width="100%" style="margin-top:16px;border-top:1px solid #dbe5ef;font-size:14px">${seats}</table>

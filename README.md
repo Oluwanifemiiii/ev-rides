@@ -27,6 +27,7 @@ npm run dev
 | `npm run db:migrate` | Apply pending migrations |
 | `npm run db:seed` | Seed placeholder data (skips if already seeded) |
 | `npm run db:studio` | Browse the database in Drizzle Studio |
+| `npm run trips:extend -- 30` | Add sample departures for the next N days (skips existing ones) |
 
 ## How booking works
 
@@ -71,9 +72,37 @@ fails and transactions are no longer pinned to one connection, which breaks
 seat holds under concurrency.
 - **Cancellations** are requested by the passenger and approved by an operator
   in admin, which triggers the Paystack refund.
-- **My bookings:** guest lookup via a one-time code emailed to the booking email.
 
 All money is stored in **kobo**.
+
+## Deploying to Vercel
+
+1. Import the repo into Vercel. Build settings are the Next.js defaults;
+   `vercel.json` sets the region (`fra1`, closest to the Neon database) and
+   the cron job.
+2. Add the environment variables from `.env.example` under Project →
+   Settings → Environment Variables. Set `APP_URL` to the deployment's
+   address (e.g. `https://ev-rides.vercel.app`): payment redirects, emailed
+   ticket links and the printed ticket all use it.
+3. In Paystack (Test mode for the demo), set the webhook URL to
+   `{APP_URL}/api/webhooks/paystack`.
+4. Create an admin on the database the deployment uses:
+   `ENV_FILE=.env.demo npm run admin:add -- you@example.com "Your Name" owner`.
+
+**Demo mode.** While `PAYSTACK_SECRET_KEY` is a test key (`sk_test_…`), every
+public page shows a "Demo site" banner, tickets and ticket emails are marked
+not valid for travel, and pages are hidden from search engines. Switching to
+live keys turns all of this off automatically.
+
+**Demo database.** The demo uses the Neon branch `demo`, a copy of `main`, so
+test bookings never mix with real data. Its connection strings are in
+`.env.demo` (git-ignored). The scripts read `.env.local` by default; prefix
+them with `ENV_FILE=.env.demo` to target the demo branch instead.
+
+**Cron.** `/api/cron/expire-holds` runs daily at 03:00 UTC, which is the most
+often Vercel's Hobby plan allows. On Pro you can make it hourly
+(`0 * * * *`). It's housekeeping only: lapsed holds are ignored by
+availability checks either way.
 
 ## Placeholder data to replace before launch
 
